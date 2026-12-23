@@ -145,3 +145,7 @@ Base URL: `http://localhost:3000/api`
 | backend | `npm run dev` | API with auto-restart (port 3000) |
 | backend | `npm start` | API, production mode |
 | backend | `npm run seed` | Seed admin, categories, products, blog articles (idempotent) |
+
+## License
+
+Copyright (c) 2026 Achref Benkacem. All rights reserved — published for portfolio and evaluation purposes only. Commercial use requires prior written permission. See [LICENSE](LICENSE).
