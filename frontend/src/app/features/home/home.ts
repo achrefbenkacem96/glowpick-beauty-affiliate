@@ -39,7 +39,7 @@ export class Home implements OnInit {
       description: 'Editor-tested skincare, makeup, hair care and fragrance picks with honest reviews, ratings and the best affiliate prices. Plus beauty guides on the Glow Blog.',
       path: '/',
       keywords: 'beauty products, best skincare, makeup reviews, beauty affiliate, glowpick',
-      image: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1200&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop',
       jsonLd: [
         {
           '@context': 'https://schema.org', '@type': 'WebSite', name: 'GlowPick',

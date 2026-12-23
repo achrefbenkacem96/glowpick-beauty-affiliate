@@ -33,7 +33,7 @@ export class SeoService {
       ? this.document.location.origin
       : configured;
     const url = `${origin}${data.path}`;
-    const image = data.image || 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1200&auto=format&fit=crop';
+    const image = data.image || 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop';
 
     this.title.setTitle(data.title);
     this.meta.updateTag({ name: 'description', content: data.description });

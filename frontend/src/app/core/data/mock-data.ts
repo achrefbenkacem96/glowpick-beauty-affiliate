@@ -9,7 +9,7 @@ export const MOCK_CATEGORIES: Category[] = [
   { _id: 'cat-makeup', name: 'Makeup', slug: 'makeup', icon: '◆', description: 'Foundations, lipsticks and palettes tested for real-life wear.', imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=900&auto=format&fit=crop' },
   { _id: 'cat-hair', name: 'Hair Care', slug: 'hair-care', icon: '❋', description: 'Masks, oils and styling heroes for every hair type.', imageUrl: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=900&auto=format&fit=crop' },
   { _id: 'cat-fragrance', name: 'Fragrance', slug: 'fragrance', icon: '✿', description: 'Signature scents, from fresh citrus to warm amber.', imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=900&auto=format&fit=crop' },
-  { _id: 'cat-body', name: 'Body & Bath', slug: 'body-bath', icon: '○', description: 'Body creams, scrubs and bath rituals worth slowing down for.', imageUrl: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=900&auto=format&fit=crop' },
+  { _id: 'cat-body', name: 'Body & Bath', slug: 'body-bath', icon: '○', description: 'Body creams, scrubs and bath rituals worth slowing down for.', imageUrl: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=900&auto=format&fit=crop' },
   { _id: 'cat-tools', name: 'Tools & Brushes', slug: 'tools-brushes', icon: '✧', description: 'Brushes and devices that make every product work harder.', imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop' },
 ];
 
@@ -93,7 +93,7 @@ export const MOCK_PRODUCTS: Product[] = [
     shortDescription: 'Whipped shea that melts in and keeps skin soft for 48 hours.',
     description: '70% shea butter whipped with sweet almond oil. The vanilla-amber scent is warm but never overpowering — perfect after an evening shower.',
     price: 21, currency: 'USD', category: cat('body-bath'), featured: false, isActive: true,
-    imageUrl: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=900&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=900&auto=format&fit=crop',
     affiliateUrl: 'https://example.com/affiliate/shea-body-butter', affiliateNetwork: 'ShareASale',
     rating: 4.7, reviewCount: 289, tags: ['body-butter', 'shea'],
   },
