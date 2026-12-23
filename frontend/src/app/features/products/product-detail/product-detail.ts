@@ -66,7 +66,10 @@ export class ProductDetail {
   }
 
   private applySeo(product: Product): void {
-    const origin = environment.siteUrl.replace(/\/$/, '');
+    const configured = environment.siteUrl.replace(/\/$/, '');
+    const origin = configured.includes('localhost') && typeof location !== 'undefined' && !location.hostname.includes('localhost')
+      ? location.origin
+      : configured;
     this.seo.update({
       title: `${product.name} — Review, Price & Where to Buy | GlowPick`,
       description: product.shortDescription,

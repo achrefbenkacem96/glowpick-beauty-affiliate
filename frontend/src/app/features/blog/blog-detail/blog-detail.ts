@@ -34,9 +34,13 @@ export class BlogDetail {
     this.sanitizer.bypassSecurityTrustHtml(renderMarkdownLite(this.post()?.content ?? '')),
   );
 
-  protected readonly shareUrl = computed(() =>
-    encodeURIComponent(`${environment.siteUrl.replace(/\/$/, '')}/blog/${this.slug()}`),
-  );
+  protected readonly shareUrl = computed(() => {
+    const configured = environment.siteUrl.replace(/\/$/, '');
+    const origin = configured.includes('localhost') && typeof location !== 'undefined' && !location.hostname.includes('localhost')
+      ? location.origin
+      : configured;
+    return encodeURIComponent(`${origin}/blog/${this.slug()}`);
+  });
   protected readonly shareTitle = computed(() => encodeURIComponent(this.post()?.title ?? ''));
 
   constructor() {
@@ -60,7 +64,10 @@ export class BlogDetail {
   }
 
   private applySeo(post: BlogPost): void {
-    const origin = environment.siteUrl.replace(/\/$/, '');
+    const configured = environment.siteUrl.replace(/\/$/, '');
+    const origin = configured.includes('localhost') && typeof location !== 'undefined' && !location.hostname.includes('localhost')
+      ? location.origin
+      : configured;
     this.seo.update({
       title: post.seoTitle || `${post.title} | ${environment.siteName}`,
       description: post.seoDescription || post.excerpt,
