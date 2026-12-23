@@ -1,0 +1,8 @@
+.toolbar { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.2rem;
+  input { flex: 1 1 300px; font: inherit; padding: 0.85rem 1.2rem; border: 1px solid var(--line);
+    border-radius: 999px; background: #fff; color: var(--ink); } }
+.chip { font: inherit; font-weight: 600; cursor: pointer; padding: 0.7rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--blush); background: var(--blush-soft); color: var(--blush-dark); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+@media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }

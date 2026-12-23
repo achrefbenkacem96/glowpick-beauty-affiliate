@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Admin panel</p>
+        <h1>Blog articles</h1>
+        <p class="muted"><a routerLink="/admin">← Back to products</a></p>
+      </div>
+      <a class="btn btn-accent" routerLink="/admin/posts/new">+ New article</a>
+    </div>
+
+    @if (message()) { <p class="alert alert-success">{{ message() }}</p> }
+    @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading articles"></div>
+    } @else if (posts().length) {
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Article</th><th>Category</th><th>Status</th><th>Published</th><th>SEO</th><th></th></tr></thead>
+          <tbody>
+            @for (post of posts(); track post._id) {
+              <tr>
+                <td>
+                  <div class="cell">
+                    <img [src]="post.coverImage" [alt]="post.title" />
+                    <div><strong>{{ post.title }}</strong><small>/blog/{{ post.slug }}</small></div>
+                  </div>
+                </td>
+                <td>{{ post.category || '—' }}</td>
+                <td><span class="pill" [class.draft]="post.status === 'draft'">{{ post.status }}</span></td>
+                <td>{{ post.publishedAt ? (post.publishedAt | date: 'mediumDate') : '—' }}</td>
+                <td>{{ post.seoTitle && post.seoDescription ? '✓ Complete' : '⚠ Missing meta' }}</td>
+                <td class="row-actions">
+                  <a class="btn btn-ghost btn-sm" [routerLink]="['/blog', post.slug]" target="_blank" rel="noopener">View</a>
+                  <a class="btn btn-ghost btn-sm" [routerLink]="['/admin/posts', post._id, 'edit']">Edit</a>
+                  <button class="btn btn-danger btn-sm" type="button" (click)="remove(post)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No articles yet</h3>
+        <p>Run <code>npm run seed</code> in the backend, or write your first article.</p>
+        <a class="btn btn-accent" routerLink="/admin/posts/new">New article</a>
+      </div>
+    }
+  </div>
+</section>

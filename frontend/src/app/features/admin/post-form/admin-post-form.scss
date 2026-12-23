@@ -1,0 +1,12 @@
+.narrow { max-width: 880px; }
+h1 { font-size: 2.4rem; margin-bottom: 1.8rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2.2rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.preview { margin-top: 0.8rem; width: 220px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.seo { border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; margin: 1.4rem 0;
+  legend { font-weight: 700; padding: 0 0.6rem; } }
+.product-checks { display: grid; gap: 0.6rem; font-weight: 500;
+  label { display: flex; gap: 0.6rem; align-items: center; cursor: pointer; }
+  input { width: 18px; height: 18px; accent-color: var(--blush); } }
+.actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } .card { padding: 1.4rem; } }

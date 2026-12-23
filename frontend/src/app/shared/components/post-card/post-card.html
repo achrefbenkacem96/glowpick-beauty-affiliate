@@ -1,0 +1,15 @@
+<article class="card">
+  <a class="media" [routerLink]="['/blog', post().slug]" [attr.aria-label]="post().title">
+    <img [src]="post().coverImage" [alt]="post().title" loading="lazy" />
+    @if (post().category) { <span class="badge">{{ post().category }}</span> }
+  </a>
+  <div class="body">
+    <p class="meta">
+      {{ post().author }} · {{ post().publishedAt | date: 'mediumDate' }}
+      @if (post().readingTimeMinutes) { · {{ post().readingTimeMinutes }} min read }
+    </p>
+    <h3><a [routerLink]="['/blog', post().slug]">{{ post().title }}</a></h3>
+    <p class="excerpt">{{ post().excerpt }}</p>
+    <a class="read" [routerLink]="['/blog', post().slug]">Read article →</a>
+  </div>
+</article>

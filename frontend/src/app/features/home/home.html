@@ -1,0 +1,118 @@
+<!-- Hero banner -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Editor-tested · Reader-loved</p>
+      <h1>Beauty picks that are <em>actually</em> worth buying.</h1>
+      <p class="lead">We test skincare, makeup and fragrance so you don't waste money on hype. Every pick is reviewed, rated and price-checked across trusted retailers.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" routerLink="/products">Shop our picks</a>
+        <a class="btn btn-outline" routerLink="/categories">Browse categories</a>
+      </div>
+      <ul class="stats">
+        <li><strong>120+</strong><span>products tested</span></li>
+        <li><strong>4.8/5</strong><span>average rating</span></li>
+        <li><strong>30%</strong><span>avg. savings found</span></li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1100&auto=format&fit=crop" alt="Editorial beauty portrait with glowing makeup" />
+      <div class="hero-card">
+        <p class="eyebrow">Pick of the week</p>
+        <strong>Vitamin C Brightening Serum</strong>
+        <span>★★★★★ 4.8 · from $34.90</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="Shop by category" title="Find your next favourite"
+      subtitle="From barrier-repair skincare to the lipstick that survives coffee — start where your routine needs help." />
+    <div class="cat-grid">
+      @for (cat of categories(); track cat._id) {
+        <a class="cat" routerLink="/products" [queryParams]="{ category: cat.slug }">
+          @if (cat.imageUrl) { <img [src]="cat.imageUrl" [alt]="cat.name" loading="lazy" /> }
+          <span class="cat-label"><strong>{{ cat.name }}</strong><small>Shop now →</small></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Featured products -->
+<section class="section featured-band">
+  <div class="container">
+    <app-section-heading eyebrow="Featured" title="This week's featured beauty products"
+      subtitle="Hand-picked by our editors and re-checked for the best current price." />
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading products"></div>
+    } @else if (featured().length) {
+      <div class="product-grid">
+        @for (product of featured(); track product._id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+      <p class="center"><a class="btn btn-outline" routerLink="/products">View all products</a></p>
+    } @else {
+      <div class="empty-state"><h3>No featured products yet</h3><p>Add some from the admin panel and mark them as featured.</p></div>
+    }
+  </div>
+</section>
+
+<!-- Promo banner -->
+<section class="container">
+  <div class="promo">
+    <div>
+      <p class="eyebrow light">Deal of the day</p>
+      <h2>Up to 30% off editor favourites</h2>
+      <p>Prices change fast — we re-check every featured deal daily so the price you see is the price you get.</p>
+      <a class="btn btn-accent" routerLink="/products" [queryParams]="{ sort: 'rating' }">See top-rated deals</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop" alt="Makeup products flat lay" loading="lazy" />
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="How GlowPick works" title="Honest picks, zero pressure" />
+    <div class="steps">
+      <article><span>01</span><h3>We test it</h3><p>Every product is used by a real editor for at least two weeks before it can be featured.</p></article>
+      <article><span>02</span><h3>We compare prices</h3><p>We track the same product across retailers and link you to the best current deal.</p></article>
+      <article><span>03</span><h3>You buy direct</h3><p>Checkout happens on the retailer's site. We may earn a commission — at no extra cost to you.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Latest articles -->
+@if (latestPosts().length) {
+  <section class="section blog-band">
+    <div class="container">
+      <app-section-heading eyebrow="The Glow Blog" title="Latest beauty guides"
+        subtitle="Routines and reviews from our editors — learn first, buy once, buy right." />
+      <div class="post-grid">
+        @for (post of latestPosts(); track post._id) {
+          <app-post-card [post]="post" />
+        }
+      </div>
+      <p class="center"><a class="btn btn-outline" routerLink="/blog">Read all articles</a></p>
+    </div>
+  </section>
+}
+
+<!-- Newsletter -->
+<section class="container newsletter">
+  <h2>Get the Sunday Glow Letter</h2>
+  <p>One email a week: new picks, price drops and routines that work. No spam, ever.</p>
+  @if (subscribed()) {
+    <p class="alert alert-success">You're in! Check your inbox to confirm your subscription.</p>
+  } @else {
+    <form (ngSubmit)="subscribe()" class="newsletter-form">
+      <input type="email" name="email" required placeholder="you@example.com" [(ngModel)]="newsletterEmail" aria-label="Email address" />
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+  }
+</section>

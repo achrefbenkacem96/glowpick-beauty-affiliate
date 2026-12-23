@@ -1,0 +1,24 @@
+<section class="section">
+  <div class="container narrow">
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p class="eyebrow">GlowPick Admin</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage products, categories and affiliate links.</p>
+      @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" autocomplete="username" />
+        @if (form.controls.email.touched && form.controls.email.invalid) { <span class="error">Enter a valid email.</span> }
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+        @if (form.controls.password.touched && form.controls.password.invalid) { <span class="error">Password is required.</span> }
+      </div>
+      <button class="btn btn-accent full" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Signing in…' : 'Sign in' }}
+      </button>
+      <p class="hint">Demo admin (after <code>npm run seed</code>): admin&#64;glowpick.example / Admin123!</p>
+    </form>
+  </div>
+</section>

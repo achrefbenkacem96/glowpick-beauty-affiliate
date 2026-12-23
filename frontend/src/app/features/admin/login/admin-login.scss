@@ -1,0 +1,5 @@
+.narrow { max-width: 460px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2.4rem; box-shadow: var(--shadow); }
+h1 { font-size: 2.2rem; } .muted { color: var(--muted); }
+.full { width: 100%; }
+.hint { margin-top: 1.2rem; font-size: 0.82rem; color: var(--muted); text-align: center; }

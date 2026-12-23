@@ -1,0 +1,41 @@
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="Shop" title="All beauty products"
+      subtitle="Makeup, skincare, cosmetics and more — every product reviewed and price-checked." />
+
+    <form class="toolbar" (ngSubmit)="applyFilters()">
+      <input type="search" name="search" placeholder="Search serums, lipstick, brands…" [(ngModel)]="search" aria-label="Search products" />
+      <select name="sort" [(ngModel)]="sort" (change)="applyFilters()" aria-label="Sort products">
+        <option value="newest">Newest first</option>
+        <option value="rating">Highest rated</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" [class.active]="!category" (click)="selectCategory('')">All</button>
+      @for (cat of categories(); track cat._id) {
+        <button type="button" class="chip" [class.active]="category === cat.slug" (click)="selectCategory(cat.slug)">{{ cat.name }}</button>
+      }
+    </div>
+
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading products"></div>
+    } @else if (products().length) {
+      <p class="count">{{ total() }} product{{ total() === 1 ? '' : 's' }} found</p>
+      <div class="product-grid">
+        @for (product of products(); track product._id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No products match your filters</h3>
+        <p>Try a different search term or category.</p>
+        <button class="btn btn-outline" type="button" (click)="clear()">Clear filters</button>
+      </div>
+    }
+  </div>
+</section>

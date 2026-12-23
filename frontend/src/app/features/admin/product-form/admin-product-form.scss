@@ -1,0 +1,12 @@
+.narrow { max-width: 880px; }
+h1 { font-size: 2.4rem; margin-bottom: 1.8rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2.2rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.preview { margin-top: 0.8rem; width: 160px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.checks { display: flex; gap: 2rem; flex-wrap: wrap; margin: 0.5rem 0 1.6rem; font-weight: 600;
+  label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+  input { width: 18px; height: 18px; accent-color: var(--blush); }
+}
+.actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+@media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .card { padding: 1.4rem; } }

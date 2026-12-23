@@ -1,0 +1,67 @@
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Admin panel</p>
+        <h1>Products</h1>
+        @if (user()) { <p class="muted">Signed in as {{ user()!.name }} ({{ user()!.email }})</p> }
+      </div>
+      <div class="actions">
+        <a class="btn btn-accent" routerLink="/admin/products/new">+ Add product</a>
+        <a class="btn btn-ghost" routerLink="/admin/posts">Blog articles</a>
+        <button class="btn btn-outline" type="button" (click)="logout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <article><strong>{{ stats().total }}</strong><span>Total products</span></article>
+      <article><strong>{{ stats().featured }}</strong><span>Featured</span></article>
+      <article><strong>{{ stats().active }}</strong><span>Active</span></article>
+    </div>
+
+    @if (message()) { <p class="alert alert-success">{{ message() }}</p> }
+    @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading products"></div>
+    } @else if (products().length) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Status</th><th>Affiliate link</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (product of products(); track product._id) {
+              <tr>
+                <td>
+                  <div class="product-cell">
+                    <img [src]="product.imageUrl" [alt]="product.name" />
+                    <div><strong>{{ product.name }}</strong><small>{{ product.brand }}</small></div>
+                  </div>
+                </td>
+                <td>{{ categoryName(product) }}</td>
+                <td>{{ product.price | currency: product.currency }}</td>
+                <td>★ {{ product.rating }}</td>
+                <td>
+                  @if (product.featured) { <span class="pill featured">Featured</span> }
+                  <span class="pill" [class.off]="!product.isActive">{{ product.isActive ? 'Active' : 'Hidden' }}</span>
+                </td>
+                <td><a class="link" [href]="product.affiliateUrl" target="_blank" rel="noopener">Open ↗</a></td>
+                <td class="row-actions">
+                  <a class="btn btn-ghost btn-sm" [routerLink]="['/admin/products', product._id, 'edit']">Edit</a>
+                  <button class="btn btn-danger btn-sm" type="button" (click)="remove(product)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No products yet</h3>
+        <p>Run <code>npm run seed</code> in the backend, or add your first product.</p>
+        <a class="btn btn-accent" routerLink="/admin/products/new">Add product</a>
+      </div>
+    }
+  </div>
+</section>

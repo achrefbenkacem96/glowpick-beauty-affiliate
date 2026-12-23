@@ -1,0 +1,70 @@
+<section class="section">
+  <div class="container">
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading product"></div>
+    } @else if (notFound() || !product()) {
+      <div class="empty-state">
+        <h3>Product not found</h3>
+        <p>It may have been removed or the link is outdated.</p>
+        <a class="btn btn-primary" routerLink="/products">Browse all products</a>
+      </div>
+    } @else {
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a> / <a routerLink="/products">Products</a> /
+        <a routerLink="/products" [queryParams]="{ category: categorySlugValue() }">{{ category() }}</a> /
+        <span>{{ product()!.name }}</span>
+      </nav>
+
+      <div class="detail-grid">
+        <div class="media">
+          <img [src]="product()!.imageUrl" [alt]="product()!.name" />
+          @if (product()!.badge) { <span class="badge">{{ product()!.badge }}</span> }
+        </div>
+
+        <div>
+          <p class="eyebrow">{{ product()!.brand }} · {{ category() }}</p>
+          <h1>{{ product()!.name }}</h1>
+          <p class="rating"><span class="stars">{{ stars() }}</span> {{ product()!.rating }} · {{ product()!.reviewCount }} reviews</p>
+          <p class="lead">{{ product()!.shortDescription }}</p>
+
+          <p class="price">
+            {{ product()!.price | currency: product()!.currency }}
+            @if (product()!.compareAtPrice) {
+              <s>{{ product()!.compareAtPrice | currency: product()!.currency }}</s>
+              @if (discount()) { <span class="save">Save {{ discount() }}%</span> }
+            }
+          </p>
+
+          <a class="btn btn-accent buy" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">
+            Check price &amp; buy ↗
+          </a>
+          <p class="disclosure">
+            You'll complete your purchase on the retailer's website
+            @if (product()!.affiliateNetwork) { (via {{ product()!.affiliateNetwork }}) }.
+            We may earn a commission at no extra cost to you.
+          </p>
+
+          <h2 class="sub">Why we love it</h2>
+          <p class="desc">{{ product()!.description }}</p>
+
+          @if (product()!.tags?.length) {
+            <div class="tags">
+              @for (tag of product()!.tags; track tag) {
+                <a class="tag" routerLink="/products" [queryParams]="{ search: tag }">#{{ tag }}</a>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (related().length) {
+        <h2 class="related-title">You may also like</h2>
+        <div class="product-grid">
+          @for (item of related(); track item._id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

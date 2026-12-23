@@ -1,0 +1,30 @@
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="The Glow Blog" title="Beauty guides that earn their keep"
+      subtitle="Routines, ingredient deep-dives and honest reviews — every recommendation is a product we tested ourselves." />
+
+    <form class="toolbar" (ngSubmit)="applyFilters()">
+      <input type="search" name="search" placeholder="Search articles: vitamin C, lipstick, hair mask…" [(ngModel)]="search" aria-label="Search articles" />
+      <button class="btn btn-primary" type="submit">Search</button>
+      @if (tag) {
+        <button class="chip" type="button" (click)="clearTag()">Tag: #{{ tag }} ✕</button>
+      }
+    </form>
+
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading articles"></div>
+    } @else if (posts().length) {
+      <div class="grid">
+        @for (post of posts(); track post._id) {
+          <app-post-card [post]="post" />
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h3>No articles found</h3>
+        <p>Try a different search, or browse the latest guides.</p>
+        <button class="btn btn-outline" type="button" (click)="search = ''; clearTag()">Show all articles</button>
+      </div>
+    }
+  </div>
+</section>

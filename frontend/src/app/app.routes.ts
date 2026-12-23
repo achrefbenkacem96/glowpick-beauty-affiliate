@@ -1,0 +1,92 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
+
+/** Every feature is lazy-loaded — the initial bundle stays small. */
+export const routes: Routes = [
+  {
+    path: '',
+    title: 'GlowPick — Beauty Picks Worth Buying',
+    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'products',
+    title: 'Products — GlowPick',
+    loadComponent: () => import('./features/products/product-list/product-list').then((m) => m.ProductList),
+  },
+  {
+    path: 'products/:slug',
+    title: 'Product — GlowPick',
+    loadComponent: () => import('./features/products/product-detail/product-detail').then((m) => m.ProductDetail),
+  },
+  {
+    path: 'categories',
+    title: 'Categories — GlowPick',
+    loadComponent: () => import('./features/categories/category-list/category-list').then((m) => m.CategoryList),
+  },
+  {
+    path: 'blog',
+    title: 'Beauty Blog — GlowPick',
+    loadComponent: () => import('./features/blog/blog-list/blog-list').then((m) => m.BlogList),
+  },
+  {
+    path: 'blog/:slug',
+    title: 'Article — GlowPick',
+    loadComponent: () => import('./features/blog/blog-detail/blog-detail').then((m) => m.BlogDetail),
+  },
+  {
+    path: 'about',
+    title: 'About — GlowPick',
+    loadComponent: () => import('./features/about/about').then((m) => m.About),
+  },
+  {
+    path: 'contact',
+    title: 'Contact — GlowPick',
+    loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
+  },
+  {
+    path: 'admin/login',
+    title: 'Admin login — GlowPick',
+    loadComponent: () => import('./features/admin/login/admin-login').then((m) => m.AdminLogin),
+  },
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    title: 'Admin — GlowPick',
+    loadComponent: () => import('./features/admin/dashboard/admin-dashboard').then((m) => m.AdminDashboard),
+  },
+  {
+    path: 'admin/products/new',
+    canActivate: [authGuard],
+    title: 'New product — GlowPick Admin',
+    loadComponent: () => import('./features/admin/product-form/admin-product-form').then((m) => m.AdminProductForm),
+  },
+  {
+    path: 'admin/products/:id/edit',
+    canActivate: [authGuard],
+    title: 'Edit product — GlowPick Admin',
+    loadComponent: () => import('./features/admin/product-form/admin-product-form').then((m) => m.AdminProductForm),
+  },
+  {
+    path: 'admin/posts',
+    canActivate: [authGuard],
+    title: 'Admin articles — GlowPick',
+    loadComponent: () => import('./features/admin/post-list/admin-post-list').then((m) => m.AdminPostList),
+  },
+  {
+    path: 'admin/posts/new',
+    canActivate: [authGuard],
+    title: 'New article — GlowPick Admin',
+    loadComponent: () => import('./features/admin/post-form/admin-post-form').then((m) => m.AdminPostForm),
+  },
+  {
+    path: 'admin/posts/:id/edit',
+    canActivate: [authGuard],
+    title: 'Edit article — GlowPick Admin',
+    loadComponent: () => import('./features/admin/post-form/admin-post-form').then((m) => m.AdminPostForm),
+  },
+  {
+    path: '**',
+    title: 'Page not found — GlowPick',
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
+  },
+];

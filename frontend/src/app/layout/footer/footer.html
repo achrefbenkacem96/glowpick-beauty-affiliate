@@ -1,0 +1,26 @@
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <p class="logo">Glow<span>Pick</span></p>
+      <p class="muted">Honest beauty picks, tested by editors and loved by readers. We compare prices across trusted retailers so you never overpay for glow.</p>
+    </div>
+    <nav>
+      <h4>Explore</h4>
+      <a routerLink="/products">All products</a>
+      <a routerLink="/categories">Categories</a>
+      <a routerLink="/blog">Beauty blog</a>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
+    <nav>
+      <h4>Categories</h4>
+      <a routerLink="/products" [queryParams]="{ category: 'skincare' }">Skincare</a>
+      <a routerLink="/products" [queryParams]="{ category: 'makeup' }">Makeup</a>
+      <a routerLink="/products" [queryParams]="{ category: 'hair-care' }">Hair Care</a>
+      <a routerLink="/products" [queryParams]="{ category: 'fragrance' }">Fragrance</a>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>© {{ year }} GlowPick. Affiliate disclosure: some links on this site are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you.</p>
+  </div>
+</footer>

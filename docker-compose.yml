@@ -1,0 +1,14 @@
+# Local MongoDB for development.
+# Usage: docker compose up -d   (then: cd backend && npm run seed && npm run dev)
+services:
+  mongo:
+    image: mongo:7
+    container_name: glowpick-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - glowpick-data:/data/db
+
+volumes:
+  glowpick-data:

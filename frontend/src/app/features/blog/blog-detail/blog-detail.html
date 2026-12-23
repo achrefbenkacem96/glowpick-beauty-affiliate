@@ -1,0 +1,67 @@
+<section class="section">
+  <div class="container">
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading article"></div>
+    } @else if (notFound() || !post()) {
+      <div class="empty-state">
+        <h3>Article not found</h3>
+        <p>It may have been moved or unpublished.</p>
+        <a class="btn btn-primary" routerLink="/blog">Browse the blog</a>
+      </div>
+    } @else {
+      <article class="article">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a routerLink="/">Home</a> / <a routerLink="/blog">Blog</a> /
+          <span>{{ post()!.category || 'Article' }}</span>
+        </nav>
+
+        <p class="eyebrow">{{ post()!.category }}</p>
+        <h1>{{ post()!.title }}</h1>
+        <p class="lead">{{ post()!.excerpt }}</p>
+        <p class="meta">
+          By {{ post()!.author }} · {{ post()!.publishedAt | date: 'longDate' }}
+          @if (post()!.readingTimeMinutes) { · {{ post()!.readingTimeMinutes }} min read }
+        </p>
+
+        <img class="cover" [src]="post()!.coverImage" [alt]="post()!.title" />
+
+        <div class="body" [innerHTML]="bodyHtml()"></div>
+
+        @if (post()!.tags?.length) {
+          <div class="tags">
+            @for (tag of post()!.tags; track tag) {
+              <a class="tag" routerLink="/blog" [queryParams]="{ tag }">#{{ tag }}</a>
+            }
+          </div>
+        }
+
+        <div class="share">
+          <span>Share this guide:</span>
+          <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl()" target="_blank" rel="noopener">Facebook</a>
+          <a [href]="'https://twitter.com/intent/tweet?url=' + shareUrl() + '&text=' + shareTitle()" target="_blank" rel="noopener">X</a>
+          <a [href]="'https://pinterest.com/pin/create/button/?url=' + shareUrl() + '&description=' + shareTitle()" target="_blank" rel="noopener">Pinterest</a>
+          <a [href]="'https://wa.me/?text=' + shareTitle() + '%20' + shareUrl()" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="disclosure">This article contains affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+      </article>
+
+      @if (post()!.relatedProducts?.length) {
+        <h2 class="section-title">Shop the products in this guide</h2>
+        <div class="product-grid">
+          @for (product of post()!.relatedProducts; track product._id) {
+            <app-product-card [product]="product" />
+          }
+        </div>
+      }
+
+      @if (relatedPosts().length) {
+        <h2 class="section-title">Keep reading</h2>
+        <div class="post-grid">
+          @for (item of relatedPosts(); track item._id) {
+            <app-post-card [post]="item" />
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

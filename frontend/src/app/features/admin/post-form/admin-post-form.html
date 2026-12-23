@@ -1,0 +1,118 @@
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow">Admin · Blog</p>
+    <h1>{{ id() ? 'Edit article' : 'Write a new article' }}</h1>
+
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading article"></div>
+    } @else {
+      <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
+
+        <div class="field">
+          <label for="title">Title *</label>
+          <input id="title" formControlName="title" placeholder="The Best Vitamin C Serums for Glowing Skin" />
+          @if (form.controls.title.touched && form.controls.title.invalid) { <span class="error">Title is required (8–180 characters).</span> }
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="slug">Slug</label>
+            <input id="slug" formControlName="slug" placeholder="auto-generated from title" />
+            <span class="hint">URL: /blog/your-slug — keep it short and keyword-rich.</span>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" formControlName="category">
+              <option>Skincare</option><option>Makeup</option><option>Hair Care</option>
+              <option>Fragrance</option><option>Body &amp; Bath</option><option>Guides</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="excerpt">Excerpt *</label>
+          <textarea id="excerpt" rows="2" formControlName="excerpt" placeholder="One or two sentences that make readers click."></textarea>
+          <span class="hint">{{ form.controls.excerpt.value.length }}/320 characters</span>
+          @if (form.controls.excerpt.touched && form.controls.excerpt.invalid) { <span class="error">Excerpt is required (max. 320 characters).</span> }
+        </div>
+
+        <div class="field">
+          <label for="content">Content *</label>
+          <textarea id="content" rows="16" formControlName="content"
+            placeholder="Write in markdown-lite:&#10;&#10;## A heading&#10;&#10;A paragraph with **bold** and an [internal link](/products).&#10;&#10;- A list item&#10;- Another item"></textarea>
+          <span class="hint">Markdown-lite: ## headings, - lists, **bold**, [text](/link). Blank line = new paragraph. Link to your products inside the article.</span>
+          @if (form.controls.content.touched && form.controls.content.invalid) { <span class="error">Content is required (min. 200 characters — longer articles rank better).</span> }
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="coverImage">Cover image URL *</label>
+            <input id="coverImage" type="url" formControlName="coverImage" placeholder="https://…" />
+            @if (form.controls.coverImage.touched && form.controls.coverImage.invalid) { <span class="error">Enter a valid https:// image URL.</span> }
+            @if (form.controls.coverImage.valid && form.controls.coverImage.value) {
+              <img class="preview" [src]="form.controls.coverImage.value" alt="Cover preview" />
+            }
+          </div>
+          <div>
+            <div class="field">
+              <label for="author">Author</label>
+              <input id="author" formControlName="author" />
+            </div>
+            <div class="field">
+              <label for="tags">Tags</label>
+              <input id="tags" formControlName="tags" placeholder="vitamin-c, serum, glow" />
+              <span class="hint">Comma-separated.</span>
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status" formControlName="status">
+                <option value="draft">Draft (hidden)</option>
+                <option value="published">Published</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="seo">
+          <legend>SEO</legend>
+          <div class="field">
+            <label for="focusKeyword">Focus keyword</label>
+            <input id="focusKeyword" formControlName="focusKeyword" placeholder="best vitamin c serum" />
+            <span class="hint">The search phrase this article targets. Use it in the title, slug and first paragraph.</span>
+          </div>
+          <div class="field">
+            <label for="seoTitle">SEO title</label>
+            <input id="seoTitle" formControlName="seoTitle" placeholder="Best Vitamin C Serums (2026) | GlowPick" />
+            <span class="hint">{{ form.controls.seoTitle.value.length }}/70 characters — shown in Google results.</span>
+          </div>
+          <div class="field">
+            <label for="seoDescription">Meta description</label>
+            <textarea id="seoDescription" rows="2" formControlName="seoDescription" placeholder="A compelling summary with your keyword and a reason to click."></textarea>
+            <span class="hint">{{ form.controls.seoDescription.value.length }}/170 characters.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="seo">
+          <legend>Related products (shown under the article)</legend>
+          <div class="product-checks">
+            @for (product of products(); track product._id) {
+              <label>
+                <input type="checkbox" [checked]="selectedProducts().has(product._id)"
+                  (change)="toggleProduct(product._id, $any($event.target).checked)" />
+                {{ product.name }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn btn-accent" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : (id() ? 'Save changes' : 'Create article') }}
+          </button>
+          <a class="btn btn-outline" routerLink="/admin/posts">Cancel</a>
+        </div>
+      </form>
+    }
+  </div>
+</section>

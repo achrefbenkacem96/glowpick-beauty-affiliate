@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="Categories" title="Shop beauty by category"
+      subtitle="Six curated collections. Every product inside has been tested, rated and price-checked." />
+    @if (loading()) {
+      <div class="spinner" aria-label="Loading categories"></div>
+    } @else {
+      <div class="grid">
+        @for (cat of categories(); track cat._id) {
+          <a class="card" routerLink="/products" [queryParams]="{ category: cat.slug }">
+            @if (cat.imageUrl) { <img [src]="cat.imageUrl" [alt]="cat.name" loading="lazy" /> }
+            <div class="body">
+              <h3>{{ cat.icon }} {{ cat.name }}</h3>
+              <p>{{ cat.description }}</p>
+              <span class="link">Shop {{ cat.name }} →</span>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</section>

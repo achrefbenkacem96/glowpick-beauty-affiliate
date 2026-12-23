@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Replace with your real domain in production.
+# The sitemap is generated dynamically by the backend (GET /sitemap.xml) —
+# proxy it on the same domain as the site, e.g. https://www.yourdomain.com/sitemap.xml
+Sitemap: https://www.glowpick.example/sitemap.xml
