@@ -10,7 +10,7 @@ export const MOCK_CATEGORIES: Category[] = [
   { _id: 'cat-hair', name: 'Hair Care', slug: 'hair-care', icon: '❋', description: 'Masks, oils and styling heroes for every hair type.', imageUrl: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?q=80&w=900&auto=format&fit=crop' },
   { _id: 'cat-fragrance', name: 'Fragrance', slug: 'fragrance', icon: '✿', description: 'Signature scents, from fresh citrus to warm amber.', imageUrl: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=900&auto=format&fit=crop' },
   { _id: 'cat-body', name: 'Body & Bath', slug: 'body-bath', icon: '○', description: 'Body creams, scrubs and bath rituals worth slowing down for.', imageUrl: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=900&auto=format&fit=crop' },
-  { _id: 'cat-tools', name: 'Tools & Brushes', slug: 'tools-brushes', icon: '✧', description: 'Brushes and devices that make every product work harder.', imageUrl: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=900&auto=format&fit=crop' },
+  { _id: 'cat-tools', name: 'Tools & Brushes', slug: 'tools-brushes', icon: '✧', description: 'Brushes and devices that make every product work harder.', imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop' },
 ];
 
 const cat = (slug: string): Category => MOCK_CATEGORIES.find((c) => c.slug === slug)!;
@@ -48,7 +48,7 @@ export const MOCK_PRODUCTS: Product[] = [
     shortDescription: 'Twelve warm neutrals — mattes, satins and one perfect shimmer.',
     description: 'From soft camel to molten bronze, every shade blends like a cream and lasts through a full day. Talc-free, vegan and cruelty-free.',
     price: 42, compareAtPrice: 58, currency: 'USD', category: cat('makeup'), featured: true, isActive: true,
-    imageUrl: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=900&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop',
     affiliateUrl: 'https://example.com/affiliate/golden-hour-palette', affiliateNetwork: 'Impact',
     rating: 4.9, reviewCount: 3421, badge: 'Trending', tags: ['eyeshadow', 'palette'],
   },
