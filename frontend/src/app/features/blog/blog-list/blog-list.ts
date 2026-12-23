@@ -25,6 +25,7 @@ export class BlogList implements OnInit {
   protected readonly loading = signal(true);
   protected search = '';
   protected tag = '';
+  protected category = '';
 
   ngOnInit(): void {
     this.seo.update({
@@ -43,6 +44,7 @@ export class BlogList implements OnInit {
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.search = params.get('search') ?? '';
       this.tag = params.get('tag') ?? '';
+      this.category = params.get('category') ?? '';
       this.load();
     });
   }
@@ -50,7 +52,7 @@ export class BlogList implements OnInit {
   protected applyFilters(): void {
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { search: this.search.trim() || null, tag: this.tag || null },
+      queryParams: { search: this.search.trim() || null, tag: this.tag || null, category: this.category || null },
     });
   }
 
@@ -59,9 +61,14 @@ export class BlogList implements OnInit {
     this.applyFilters();
   }
 
+  protected clearCategory(): void {
+    this.category = '';
+    this.applyFilters();
+  }
+
   private load(): void {
     this.loading.set(true);
-    this.blogApi.list({ search: this.search || undefined, tag: this.tag || undefined, limit: 24 })
+    this.blogApi.list({ search: this.search || undefined, tag: this.tag || undefined, category: this.category || undefined, limit: 24 })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res) => { this.posts.set(res.data); this.loading.set(false); },

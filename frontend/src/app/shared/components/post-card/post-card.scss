@@ -1,10 +1,10 @@
-.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+.card { position: relative; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   display: flex; flex-direction: column; height: 100%;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   &:hover { transform: translateY(-4px); box-shadow: var(--shadow); } }
 .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--blush-soft);
   img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  &:hover img { transform: scale(1.05); } }
+ }
 .badge { position: absolute; left: 0.8rem; top: 0.8rem; background: var(--ink); color: #fff;
   padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
 .body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
@@ -12,3 +12,7 @@
 h3 { font-size: 1.3rem; a:hover { color: var(--blush-dark); } }
 .excerpt { color: var(--muted); font-size: 0.94rem; flex: 1; }
 .read { font-weight: 700; color: var(--blush-dark); }
+
+/* Whole card clickable via the title's stretched link. */
+.stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card:hover .media img { transform: scale(1.05); }

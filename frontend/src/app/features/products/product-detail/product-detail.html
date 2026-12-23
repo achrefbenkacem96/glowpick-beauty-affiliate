@@ -16,22 +16,35 @@
       </nav>
 
       <div class="detail-grid">
-        <div class="media">
+        <button type="button" class="media" (click)="lightbox.set(true)"
+                [attr.aria-label]="'Zoom image of ' + product()!.name">
           <img [src]="product()!.imageUrl" [alt]="product()!.name" />
           @if (product()!.badge) { <span class="badge">{{ product()!.badge }}</span> }
-        </div>
+          <span class="zoom-hint">Click to zoom</span>
+        </button>
 
         <div>
-          <p class="eyebrow">{{ product()!.brand }} · {{ category() }}</p>
+          <p class="eyebrow">
+            <a routerLink="/products" [queryParams]="{ search: product()!.brand }">{{ product()!.brand }}</a>
+            @if (category()) {
+              · <a routerLink="/products" [queryParams]="{ category: categorySlugValue() }">{{ category() }}</a>
+            }
+          </p>
           <h1>{{ product()!.name }}</h1>
-          <p class="rating"><span class="stars">{{ stars() }}</span> {{ product()!.rating }} · {{ product()!.reviewCount }} reviews</p>
+          <p class="rating">
+            <a href="#reviews" (click)="scrollToReviews($event)">
+              <span class="stars">{{ stars() }}</span> {{ product()!.rating }} · {{ product()!.reviewCount }} reviews
+            </a>
+          </p>
           <p class="lead">{{ product()!.shortDescription }}</p>
 
           <p class="price">
             {{ product()!.price | currency: product()!.currency }}
             @if (product()!.compareAtPrice) {
               <s>{{ product()!.compareAtPrice | currency: product()!.currency }}</s>
-              @if (discount()) { <span class="save">Save {{ discount() }}%</span> }
+              @if (discount()) {
+                <a class="save" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">Save {{ discount() }}% ↗</a>
+              }
             }
           </p>
 
@@ -57,6 +70,19 @@
         </div>
       </div>
 
+      <section id="reviews" class="reviews" aria-label="Rating summary">
+        <h2 class="related-title">Rating summary</h2>
+        <div class="reviews-card">
+          <p class="reviews-score"><span class="stars">{{ stars() }}</span>
+            <strong>{{ product()!.rating }} / 5</strong> from {{ product()!.reviewCount }} verified buyer reviews</p>
+          <p class="desc">This is the aggregate rating reported by the retailer for {{ product()!.name }}.
+            Individual reviews live on the retailer's product page, where you complete your purchase.</p>
+          <a class="btn btn-outline" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">
+            Read reviews &amp; check price ↗
+          </a>
+        </div>
+      </section>
+
       @if (related().length) {
         <h2 class="related-title">You may also like</h2>
         <div class="product-grid">
@@ -67,4 +93,12 @@
       }
     }
   </div>
+
+  @if (lightbox() && product()) {
+    <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="product()!.name"
+         (click)="lightbox.set(false)">
+      <img [src]="product()!.imageUrl" [alt]="product()!.name" />
+      <button type="button" class="lightbox-close" (click)="lightbox.set(false)" aria-label="Close zoom">✕</button>
+    </div>
+  }
 </section>

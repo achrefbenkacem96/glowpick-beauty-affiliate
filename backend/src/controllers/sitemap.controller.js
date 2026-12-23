@@ -27,6 +27,9 @@ export async function sitemap(_req, res, next) {
       { loc: '/blog', priority: '0.8', changefreq: 'weekly' },
       { loc: '/about', priority: '0.5', changefreq: 'monthly' },
       { loc: '/contact', priority: '0.4', changefreq: 'monthly' },
+      { loc: '/privacy', priority: '0.3', changefreq: 'yearly' },
+      { loc: '/terms', priority: '0.3', changefreq: 'yearly' },
+      { loc: '/affiliate-disclosure', priority: '0.3', changefreq: 'yearly' },
       ...categories.map((c) => ({
         loc: `/products?category=${c.slug}`, priority: '0.7', changefreq: 'weekly', lastmod: c.updatedAt,
       })),

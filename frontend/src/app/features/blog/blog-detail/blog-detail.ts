@@ -29,6 +29,7 @@ export class BlogDetail {
   protected readonly relatedPosts = signal<BlogPost[]>([]);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
+  protected readonly copied = signal(false);
 
   protected readonly bodyHtml = computed<SafeHtml>(() =>
     this.sanitizer.bypassSecurityTrustHtml(renderMarkdownLite(this.post()?.content ?? '')),
@@ -45,6 +46,22 @@ export class BlogDetail {
 
   constructor() {
     effect(() => this.load(this.slug()));
+  }
+
+  protected async copyLink(): Promise<void> {
+    const url = typeof location !== 'undefined' ? location.href : '';
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = url;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    this.copied.set(true);
+    setTimeout(() => this.copied.set(false), 2500);
   }
 
   private load(slug: string): void {

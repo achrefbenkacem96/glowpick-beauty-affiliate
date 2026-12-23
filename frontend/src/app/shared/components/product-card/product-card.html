@@ -1,12 +1,12 @@
 <article class="card">
-  <a class="media" [routerLink]="['/products', product().slug]" [attr.aria-label]="product().name">
+  <div class="media">
     <img [src]="product().imageUrl" [alt]="product().name" loading="lazy" />
     @if (product().badge) { <span class="badge">{{ product().badge }}</span> }
     @if (discount()) { <span class="discount">-{{ discount() }}%</span> }
-  </a>
+  </div>
   <div class="body">
-    <p class="meta">{{ product().brand }} · {{ category() }}</p>
-    <h3><a [routerLink]="['/products', product().slug]">{{ product().name }}</a></h3>
+    <p class="meta">{{ product().brand }}@if (category()) { · {{ category() }} }</p>
+    <h3><a class="stretched" [routerLink]="['/products', product().slug]">{{ product().name }}</a></h3>
     <p class="rating"><span class="stars">{{ stars() }}</span> {{ product().rating }} ({{ product().reviewCount }})</p>
     <p class="desc">{{ product().shortDescription }}</p>
     <div class="row">

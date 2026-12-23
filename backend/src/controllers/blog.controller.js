@@ -39,7 +39,11 @@ export async function getPost(req, res, next) {
     const { slugOrId } = req.params;
     const query = mongoose.isValidObjectId(slugOrId) ? { _id: slugOrId } : { slug: slugOrId };
     const post = await BlogPost.findOne(query)
-      .populate('relatedProducts', 'name slug brand price compareAtPrice currency imageUrl rating reviewCount badge affiliateUrl category')
+      .populate({
+        path: 'relatedProducts',
+        select: 'name slug brand shortDescription price compareAtPrice currency imageUrl rating reviewCount badge affiliateUrl category',
+        populate: { path: 'category', select: 'name slug icon' },
+      })
       .lean();
     if (!post || (post.status !== 'published' && !req.user)) throw new ApiError(404, 'Article not found');
     res.json({ success: true, data: { ...post, readingTimeMinutes: readingTime(post.content) } });

@@ -1,12 +1,12 @@
 .card {
+  position: relative; cursor: pointer;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; display: flex; flex-direction: column; height: 100%;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   &:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 }
-.media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--blush-soft);
+.media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--blush-soft);
   img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-  &:hover img { transform: scale(1.05); }
 }
 .badge, .discount {
   position: absolute; top: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 999px;
@@ -22,3 +22,8 @@ h3 { font-size: 1.15rem; margin-bottom: 0.3rem; a:hover { color: var(--blush-dar
 .row { margin-bottom: 0.9rem; }
 .price { font-size: 1.25rem; font-weight: 700; margin: 0; s { color: var(--muted); font-size: 0.95rem; font-weight: 400; margin-left: 0.4rem; } }
 .buy { align-self: stretch; }
+
+/* Whole card clickable (stretched link); affiliate button stays above it. */
+.stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.card:hover .media img { transform: scale(1.05); }
+.buy { position: relative; z-index: 2; }

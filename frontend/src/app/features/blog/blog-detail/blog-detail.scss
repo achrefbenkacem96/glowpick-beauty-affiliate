@@ -28,3 +28,9 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
 .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 @media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .post-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .product-grid, .post-grid { grid-template-columns: 1fr; } }
+
+.eyebrow a { color: inherit; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.meta a { color: var(--blush-dark); font-weight: 600; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.share .copy-link { background: none; border: 0; padding: 0; font: inherit;
+  color: var(--blush-dark); font-weight: 600; cursor: pointer;
+  &:hover { text-decoration: underline; text-underline-offset: 3px; } }

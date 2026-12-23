@@ -17,11 +17,14 @@
     </div>
     <div class="hero-media">
       <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=1100&auto=format&fit=crop" alt="Editorial beauty portrait with glowing makeup" />
-      <div class="hero-card">
-        <p class="eyebrow">Pick of the week</p>
-        <strong>Vitamin C Brightening Serum</strong>
-        <span>★★★★★ 4.8 · from $34.90</span>
-      </div>
+      @if (featured().length) {
+        <a class="hero-card" [routerLink]="['/products', featured()[0].slug]"
+           [attr.aria-label]="'Pick of the week: ' + featured()[0].name">
+          <p class="eyebrow">Pick of the week</p>
+          <strong>{{ featured()[0].name }}</strong>
+          <span>★ {{ featured()[0].rating }} · {{ featured()[0].price | currency: featured()[0].currency }} — view pick →</span>
+        </a>
+      }
     </div>
   </div>
 </section>
@@ -29,7 +32,7 @@
 <!-- Categories -->
 <section class="section">
   <div class="container">
-    <app-section-heading eyebrow="Shop by category" title="Find your next favourite"
+    <app-section-heading eyebrow="Shop by category" title="Find your next favourite" link="/categories" linkText="View all categories"
       subtitle="From barrier-repair skincare to the lipstick that survives coffee — start where your routine needs help." />
     <div class="cat-grid">
       @for (cat of categories(); track cat._id) {
@@ -45,7 +48,7 @@
 <!-- Featured products -->
 <section class="section featured-band">
   <div class="container">
-    <app-section-heading eyebrow="Featured" title="This week's featured beauty products"
+    <app-section-heading eyebrow="Featured" title="This week's featured beauty products" link="/products" linkText="View all products"
       subtitle="Hand-picked by our editors and re-checked for the best current price." />
     @if (loading()) {
       <div class="spinner" aria-label="Loading products"></div>
@@ -71,14 +74,16 @@
       <p>Prices change fast — we re-check every featured deal daily so the price you see is the price you get.</p>
       <a class="btn btn-accent" routerLink="/products" [queryParams]="{ sort: 'rating' }">See top-rated deals</a>
     </div>
-    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop" alt="Makeup products flat lay" loading="lazy" />
+    <a class="promo-media" routerLink="/products" [queryParams]="{ sort: 'rating' }" aria-label="See top-rated deals">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop" alt="Makeup products flat lay" loading="lazy" />
+    </a>
   </div>
 </section>
 
 <!-- How it works -->
 <section class="section">
   <div class="container">
-    <app-section-heading eyebrow="How GlowPick works" title="Honest picks, zero pressure" />
+    <app-section-heading eyebrow="How GlowPick works" title="Honest picks, zero pressure" link="/about" linkText="How we test" />
     <div class="steps">
       <article><span>01</span><h3>We test it</h3><p>Every product is used by a real editor for at least two weeks before it can be featured.</p></article>
       <article><span>02</span><h3>We compare prices</h3><p>We track the same product across retailers and link you to the best current deal.</p></article>
@@ -91,7 +96,7 @@
 @if (latestPosts().length) {
   <section class="section blog-band">
     <div class="container">
-      <app-section-heading eyebrow="The Glow Blog" title="Latest beauty guides"
+      <app-section-heading eyebrow="The Glow Blog" title="Latest beauty guides" link="/blog" linkText="View all articles"
         subtitle="Routines and reviews from our editors — learn first, buy once, buy right." />
       <div class="post-grid">
         @for (post of latestPosts(); track post._id) {

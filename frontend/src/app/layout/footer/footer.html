@@ -1,10 +1,10 @@
 <footer class="footer">
   <div class="container grid">
     <div>
-      <p class="logo">Glow<span>Pick</span></p>
+      <a class="logo" routerLink="/" aria-label="GlowPick — back to home">Glow<span>Pick</span></a>
       <p class="muted">Honest beauty picks, tested by editors and loved by readers. We compare prices across trusted retailers so you never overpay for glow.</p>
     </div>
-    <nav>
+    <nav aria-label="Explore">
       <h4>Explore</h4>
       <a routerLink="/products">All products</a>
       <a routerLink="/categories">Categories</a>
@@ -12,15 +12,23 @@
       <a routerLink="/about">About us</a>
       <a routerLink="/contact">Contact</a>
     </nav>
-    <nav>
+    <nav aria-label="Categories">
       <h4>Categories</h4>
       <a routerLink="/products" [queryParams]="{ category: 'skincare' }">Skincare</a>
       <a routerLink="/products" [queryParams]="{ category: 'makeup' }">Makeup</a>
       <a routerLink="/products" [queryParams]="{ category: 'hair-care' }">Hair Care</a>
       <a routerLink="/products" [queryParams]="{ category: 'fragrance' }">Fragrance</a>
+      <a routerLink="/products" [queryParams]="{ category: 'body-bath' }">Body &amp; Bath</a>
+      <a routerLink="/products" [queryParams]="{ category: 'tools-brushes' }">Tools &amp; Brushes</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h4>Legal</h4>
+      <a routerLink="/privacy">Privacy policy</a>
+      <a routerLink="/terms">Terms of use</a>
+      <a routerLink="/affiliate-disclosure">Affiliate disclosure</a>
     </nav>
   </div>
   <div class="container legal">
-    <p>© {{ year }} GlowPick. Affiliate disclosure: some links on this site are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you.</p>
+    <p>© {{ year }} GlowPick. <a routerLink="/affiliate-disclosure">Affiliate disclosure</a>: some links on this site are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you.</p>
   </div>
 </footer>

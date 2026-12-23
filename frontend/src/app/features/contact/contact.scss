@@ -4,6 +4,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
   li { display: flex; flex-direction: column; }
   strong { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--blush); }
   span { color: var(--muted); }
+  a { color: var(--blush-dark); font-weight: 600; &:hover { text-decoration: underline; text-underline-offset: 3px; } }
 }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
 @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }

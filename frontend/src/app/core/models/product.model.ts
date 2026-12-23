@@ -50,10 +50,16 @@ export interface Paginated<T> {
   pagination: { page: number; limit: number; total: number; pages: number };
 }
 
+const OBJECT_ID = /^[0-9a-f]{24}$/i;
+
+/** Category display name; '' when the API sent an unpopulated ObjectId. */
 export function categoryName(product: Product): string {
-  return typeof product.category === 'string' ? product.category : product.category.name;
+  if (typeof product.category !== 'string') return product.category?.name ?? '';
+  return OBJECT_ID.test(product.category) ? '' : product.category;
 }
 
+/** Category slug for filtering; '' when only an unpopulated ObjectId is known. */
 export function categorySlug(product: Product): string {
-  return typeof product.category === 'string' ? product.category : product.category.slug;
+  if (typeof product.category !== 'string') return product.category?.slug ?? '';
+  return OBJECT_ID.test(product.category) ? '' : product.category;
 }

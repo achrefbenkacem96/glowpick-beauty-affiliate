@@ -1,12 +1,13 @@
 .footer { background: var(--ink); color: #e9ded6; padding: 4rem 0 2rem; margin-top: 2rem; }
-.grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
-.logo { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: #fff;
+.grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
+.logo { display: inline-block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: #fff;
   span { color: var(--blush); font-style: italic; } }
 .muted { color: #b8a79d; max-width: 380px; }
 nav { display: flex; flex-direction: column; gap: 0.6rem;
   h4 { color: #fff; margin: 0 0 0.6rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.16em; }
   a:hover { color: var(--blush); }
 }
+.legal a { color: #e9ded6; text-decoration: underline; text-underline-offset: 3px; }
 .legal { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 2.5rem; padding-top: 1.5rem;
   font-size: 0.82rem; color: #9c8a80; }
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }

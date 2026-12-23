@@ -44,6 +44,24 @@ export const routes: Routes = [
     loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
   },
   {
+    path: 'privacy',
+    title: 'Privacy Policy — GlowPick',
+    data: { page: 'privacy' },
+    loadComponent: () => import('./features/legal/legal').then((m) => m.Legal),
+  },
+  {
+    path: 'terms',
+    title: 'Terms of Use — GlowPick',
+    data: { page: 'terms' },
+    loadComponent: () => import('./features/legal/legal').then((m) => m.Legal),
+  },
+  {
+    path: 'affiliate-disclosure',
+    title: 'Affiliate Disclosure — GlowPick',
+    data: { page: 'affiliate-disclosure' },
+    loadComponent: () => import('./features/legal/legal').then((m) => m.Legal),
+  },
+  {
     path: 'admin/login',
     title: 'Admin login — GlowPick',
     loadComponent: () => import('./features/admin/login/admin-login').then((m) => m.AdminLogin),

@@ -12,14 +12,20 @@
       <article class="article">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a routerLink="/">Home</a> / <a routerLink="/blog">Blog</a> /
-          <span>{{ post()!.category || 'Article' }}</span>
+          @if (post()!.category) {
+            <a routerLink="/blog" [queryParams]="{ category: post()!.category }">{{ post()!.category }}</a>
+          } @else {
+            <span>Article</span>
+          }
         </nav>
 
-        <p class="eyebrow">{{ post()!.category }}</p>
+        @if (post()!.category) {
+          <p class="eyebrow"><a routerLink="/blog" [queryParams]="{ category: post()!.category }">{{ post()!.category }}</a></p>
+        }
         <h1>{{ post()!.title }}</h1>
         <p class="lead">{{ post()!.excerpt }}</p>
         <p class="meta">
-          By {{ post()!.author }} · {{ post()!.publishedAt | date: 'longDate' }}
+          By <a routerLink="/about">{{ post()!.author }}</a> · {{ post()!.publishedAt | date: 'longDate' }}
           @if (post()!.readingTimeMinutes) { · {{ post()!.readingTimeMinutes }} min read }
         </p>
 
@@ -41,6 +47,7 @@
           <a [href]="'https://twitter.com/intent/tweet?url=' + shareUrl() + '&text=' + shareTitle()" target="_blank" rel="noopener">X</a>
           <a [href]="'https://pinterest.com/pin/create/button/?url=' + shareUrl() + '&description=' + shareTitle()" target="_blank" rel="noopener">Pinterest</a>
           <a [href]="'https://wa.me/?text=' + shareTitle() + '%20' + shareUrl()" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" class="copy-link" (click)="copyLink()">{{ copied() ? 'Copied ✓' : 'Copy link' }}</button>
         </div>
         <p class="disclosure">This article contains affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
       </article>

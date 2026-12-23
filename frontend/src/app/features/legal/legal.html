@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="container legal">
+    <p class="eyebrow">Legal</p>
+    <h1>{{ page().title }}</h1>
+    <p class="lead">{{ page().intro }}</p>
+
+    @for (section of page().sections; track section.heading) {
+      <h2>{{ section.heading }}</h2>
+      @for (paragraph of section.paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    }
+
+    <p class="more">
+      See also:
+      <a routerLink="/privacy">Privacy policy</a> ·
+      <a routerLink="/terms">Terms of use</a> ·
+      <a routerLink="/affiliate-disclosure">Affiliate disclosure</a> ·
+      <a routerLink="/contact">Contact us</a>
+    </p>
+  </div>
+</section>

@@ -1,3 +1,4 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { SectionHeading } from '../../shared/components/section-heading/section-
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, FormsModule, ProductCard, PostCard, SectionHeading],
+  imports: [RouterLink, FormsModule, CurrencyPipe, ProductCard, PostCard, SectionHeading],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

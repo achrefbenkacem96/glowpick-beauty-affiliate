@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, DestroyRef, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, HostListener, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { categoryName, categorySlug, Product } from '../../../core/models/product.model';
@@ -26,6 +26,7 @@ export class ProductDetail {
   protected readonly related = signal<Product[]>([]);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
+  protected readonly lightbox = signal(false);
 
   protected readonly category = computed(() => {
     const p = this.product();
@@ -49,6 +50,9 @@ export class ProductDetail {
     effect(() => this.load(this.slug()));
   }
 
+  @HostListener('document:keydown.escape')
+  protected closeLightbox(): void { this.lightbox.set(false); }
+
   private load(slug: string): void {
     this.loading.set(true);
     this.notFound.set(false);
@@ -57,12 +61,29 @@ export class ProductDetail {
         this.product.set(product);
         this.loading.set(false);
         this.applySeo(product);
-        this.productsApi.list({ category: categorySlug(product), limit: 5 })
-          .pipe(takeUntilDestroyed(this.destroyRef))
-          .subscribe((res) => this.related.set(res.data.filter((p) => p._id !== product._id).slice(0, 4)));
+        this.loadRelated(product);
       },
       error: () => { this.loading.set(false); this.notFound.set(true); },
     });
+  }
+
+  /** Same-category picks first; fall back to top-rated so the section never vanishes. */
+  private loadRelated(product: Product): void {
+    const slug = categorySlug(product);
+    const pick = (items: Product[]) => items.filter((p) => p._id !== product._id).slice(0, 4);
+    const query = slug ? { category: slug, limit: 5 } : { sort: 'rating' as const, limit: 5 };
+    this.productsApi.list(query).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((res) => {
+      const related = pick(res.data);
+      if (related.length || !slug) { this.related.set(related); return; }
+      this.productsApi.list({ sort: 'rating', limit: 5 })
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((fallback) => this.related.set(pick(fallback.data)));
+    });
+  }
+
+  protected scrollToReviews(event: Event): void {
+    event.preventDefault();
+    document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   private applySeo(product: Product): void {
