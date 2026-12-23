@@ -7,10 +7,11 @@ import { environment } from '../../../../environments/environment';
 import { ProductService } from '../../../core/services/product.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
+import { BuyButton } from '../../../shared/components/buy-button/buy-button';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [RouterLink, CurrencyPipe, ProductCard],
+  imports: [RouterLink, CurrencyPipe, ProductCard, BuyButton],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss',
 })

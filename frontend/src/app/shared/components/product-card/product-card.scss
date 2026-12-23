@@ -21,9 +21,8 @@ h3 { font-size: 1.15rem; margin-bottom: 0.3rem; a:hover { color: var(--blush-dar
 .desc { color: var(--muted); font-size: 0.92rem; flex: 1; }
 .row { margin-bottom: 0.9rem; }
 .price { font-size: 1.25rem; font-weight: 700; margin: 0; s { color: var(--muted); font-size: 0.95rem; font-weight: 400; margin-left: 0.4rem; } }
-.buy { align-self: stretch; }
-
-/* Whole card clickable (stretched link); affiliate button stays above it. */
+/* Whole card clickable (stretched link); buy button stays above it.
+   ::ng-deep because the button is rendered inside app-buy-button. */
 .stretched::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .card:hover .media img { transform: scale(1.05); }
-.buy { position: relative; z-index: 2; }
+::ng-deep .buy { position: relative; z-index: 2; width: 100%; }

@@ -1,0 +1,44 @@
+@if (affiliate.demoRequest(); as request) {
+  <div class="backdrop" (click)="close()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="demo-buy-title"
+         (click)="$event.stopPropagation()">
+      <button type="button" class="close" (click)="close()" aria-label="Close">✕</button>
+
+      <p class="eyebrow">Demo store</p>
+      <h2 id="demo-buy-title">This is a demo store</h2>
+
+      <div class="product">
+        <img [src]="request.product.imageUrl" [alt]="request.product.name" />
+        <div>
+          <p class="product-name">{{ request.product.name }}</p>
+          <p class="product-price">
+            {{ request.product.price | currency: request.product.currency }}
+            @if (request.product.compareAtPrice) {
+              <s>{{ request.product.compareAtPrice | currency: request.product.currency }}</s>
+            }
+          </p>
+        </div>
+      </div>
+
+      <p class="body">
+        GlowPick is a portfolio demo, so there's no real checkout here yet.
+        In the live version, this button opens the retailer's page for
+        <strong>{{ request.product.name }}</strong>, where you complete your
+        purchase — and the site earns a commission at no extra cost to you.
+      </p>
+      <p class="body muted">
+        Nothing was charged and you haven't left this site.
+      </p>
+
+      <div class="actions">
+        <button #gotIt type="button" class="btn btn-accent" (click)="close()">Got it</button>
+        @if (request.fromCard) {
+          <a class="btn btn-outline" [routerLink]="['/products', request.product.slug]"
+             (click)="close()">View product</a>
+        } @else {
+          <button type="button" class="btn btn-outline" (click)="close()">Keep browsing</button>
+        }
+      </div>
+    </div>
+  </div>
+}

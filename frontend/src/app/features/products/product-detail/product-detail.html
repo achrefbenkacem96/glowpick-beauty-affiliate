@@ -43,14 +43,14 @@
             @if (product()!.compareAtPrice) {
               <s>{{ product()!.compareAtPrice | currency: product()!.currency }}</s>
               @if (discount()) {
-                <a class="save" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">Save {{ discount() }}% ↗</a>
+                <app-buy-button [product]="product()!" buttonClass="save">Save {{ discount() }}% ↗</app-buy-button>
               }
             }
           </p>
 
-          <a class="btn btn-accent buy" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">
+          <app-buy-button [product]="product()!" buttonClass="btn btn-accent buy">
             Check price &amp; buy ↗
-          </a>
+          </app-buy-button>
           <p class="disclosure">
             You'll complete your purchase on the retailer's website
             @if (product()!.affiliateNetwork) { (via {{ product()!.affiliateNetwork }}) }.
@@ -77,9 +77,9 @@
             <strong>{{ product()!.rating }} / 5</strong> from {{ product()!.reviewCount }} verified buyer reviews</p>
           <p class="desc">This is the aggregate rating reported by the retailer for {{ product()!.name }}.
             Individual reviews live on the retailer's product page, where you complete your purchase.</p>
-          <a class="btn btn-outline" [href]="product()!.affiliateUrl" target="_blank" rel="sponsored nofollow noopener">
+          <app-buy-button [product]="product()!" buttonClass="btn btn-outline">
             Read reviews &amp; check price ↗
-          </a>
+          </app-buy-button>
         </div>
       </section>
 

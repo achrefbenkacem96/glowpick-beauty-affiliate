@@ -2,10 +2,11 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { categoryName, Product } from '../../../core/models/product.model';
+import { BuyButton } from '../buy-button/buy-button';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe, BuyButton],
   templateUrl: './product-card.html',
   styleUrl: './product-card.scss',
 })

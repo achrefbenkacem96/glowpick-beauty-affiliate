@@ -1,0 +1,45 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(33, 26, 23, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: fade-in 0.18s ease;
+}
+.dialog {
+  position: relative;
+  background: var(--surface); color: var(--ink);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  width: min(460px, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto;
+  padding: 2rem;
+  animation: rise 0.2s ease;
+  h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+}
+.close {
+  position: absolute; top: 0.9rem; right: 0.9rem;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; cursor: pointer; line-height: 1;
+  &:hover { background: var(--blush-soft); }
+}
+.product {
+  display: flex; gap: 1rem; align-items: center;
+  background: var(--cream); border: 1px solid var(--line);
+  border-radius: 14px; padding: 0.8rem; margin-bottom: 1.1rem;
+  img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; flex: none; }
+  .product-name { font-weight: 700; margin: 0 0 0.15rem; line-height: 1.3; }
+  .product-price { margin: 0; color: var(--blush-dark); font-weight: 700;
+    s { color: var(--muted); font-weight: 400; margin-left: 0.35rem; } }
+}
+.body { color: var(--ink); margin-bottom: 0.7rem; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.actions {
+  display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.3rem;
+  .btn { flex: 1 1 10rem; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 520px) {
+  .dialog { padding: 1.5rem 1.25rem; }
+  .actions .btn { flex-basis: 100%; }
+}

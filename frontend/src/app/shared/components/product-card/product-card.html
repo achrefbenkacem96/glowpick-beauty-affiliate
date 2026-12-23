@@ -17,8 +17,8 @@
         }
       </p>
     </div>
-    <a class="btn btn-accent btn-sm buy" [href]="product().affiliateUrl" target="_blank" rel="sponsored nofollow noopener">
+    <app-buy-button [product]="product()" buttonClass="btn btn-accent btn-sm buy" [fromCard]="true">
       Check price ↗
-    </a>
+    </app-buy-button>
   </div>
 </article>
