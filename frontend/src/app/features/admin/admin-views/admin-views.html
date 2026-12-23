@@ -7,13 +7,11 @@
           {{ demoCount() }} of {{ products().length }} links are still demo placeholders —
           paste your real retailer links via Edit and buy buttons go live automatically.
         </p>
-      } @else if (view() === 'deals') {
-        <p class="muted">Products with a compare-at price, biggest discount first.</p>
-      } @else {
-        <p class="muted">Product counts per category, straight from the database.</p>
       }
     </div>
-    <a class="btn-add" routerLink="/admin/products/new">+ Add product</a>
+    @if (view() === 'deals') {
+      <a class="btn-add" routerLink="/admin/products/new">+ Add product</a>
+    }
   </div>
 
   @if (loading()) {
@@ -29,9 +27,8 @@
           </div>
           <div class="main">
             <strong>{{ row.category.name }}</strong>
-            <small>/products?category={{ row.category.slug }}</small>
           </div>
-          <span class="price">{{ row.total }} products</span>
+          <span class="price">{{ row.total }} {{ row.total === 1 ? 'product' : 'products' }}</span>
           <span class="pill" [class.draft]="row.live === 0">{{ row.live }} live</span>
           <div class="actions">
             <a class="edit" routerLink="/products" [queryParams]="{ category: row.category.slug }"

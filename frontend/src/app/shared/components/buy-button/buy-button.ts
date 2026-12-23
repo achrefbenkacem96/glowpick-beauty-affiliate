@@ -12,20 +12,18 @@ import { AffiliateLinkService, isDemoAffiliateUrl } from '../../../core/services
   selector: 'app-buy-button',
   template: `
     @if (isDemo()) {
-      <button type="button" [class]="buttonClass()" (click)="openDemo($event)">
-        <ng-content />
-      </button>
+      <button type="button" [class]="buttonClass()" (click)="openDemo($event)">{{ label() }}</button>
     } @else {
       <a [class]="buttonClass()" [href]="product().affiliateUrl" target="_blank"
-         rel="sponsored nofollow noopener" (click)="$event.stopPropagation()">
-        <ng-content />
-      </a>
+         rel="sponsored nofollow noopener" (click)="$event.stopPropagation()">{{ label() }}</a>
     }
   `,
   styles: [`:host { display: contents; }`],
 })
 export class BuyButton {
   readonly product = input.required<Product>();
+  /** Visible button text. An input, not ng-content: two conditional projection slots leave one branch empty. */
+  readonly label = input('Check price & buy \u2197');
   /** CSS classes for the rendered link/button (site .btn variants, .save, …). */
   readonly buttonClass = input('btn btn-accent');
   /** Set on cards so the demo modal can offer "View product". */

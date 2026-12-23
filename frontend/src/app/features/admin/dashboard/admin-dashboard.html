@@ -2,13 +2,13 @@
   <div class="admin-head">
     <div>
       <h1>{{ view() === 'dashboard' ? 'Dashboard' : 'Products' }}</h1>
-      @if (view() === 'dashboard') {
-        <p class="muted">Your store at a glance — latest products below.</p>
-      }
     </div>
-    <a class="btn-add" routerLink="/admin/products/new">+ Add product</a>
+    @if (view() === 'products') {
+      <a class="btn-add" routerLink="/admin/products/new">+ Add product</a>
+    }
   </div>
 
+  @if (view() === 'dashboard') {
   <div class="stats">
     <article><strong>{{ stats().total }}</strong><span>Total products</span></article>
     <article><strong>{{ stats().live }}</strong><span>Live</span></article>
@@ -16,6 +16,7 @@
     <article><strong>{{ stats().deals }}</strong><span>Deals</span></article>
     <article><strong>{{ stats().demoLinks }}</strong><span>Demo links to replace</span></article>
   </div>
+  }
 
   @if (message()) { <p class="alert alert-success">{{ message() }}</p> }
   @if (error()) { <p class="alert alert-error">{{ error() }}</p> }
