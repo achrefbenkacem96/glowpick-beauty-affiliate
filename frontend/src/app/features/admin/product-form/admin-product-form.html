@@ -1,5 +1,5 @@
-<section class="section">
-  <div class="container narrow">
+<app-admin-shell active="products">
+  <div class="narrow">
     <p class="eyebrow">Admin · Products</p>
     <h1>{{ id() ? 'Edit product' : 'Add a new product' }}</h1>
 
@@ -121,9 +121,9 @@
           <button class="btn btn-accent" type="submit" [disabled]="saving()">
             {{ saving() ? 'Saving…' : (id() ? 'Save changes' : 'Create product') }}
           </button>
-          <a class="btn btn-outline" routerLink="/admin">Cancel</a>
+          <a class="btn btn-outline" routerLink="/admin/products">Cancel</a>
         </div>
       </form>
     }
   </div>
-</section>
+</app-admin-shell>

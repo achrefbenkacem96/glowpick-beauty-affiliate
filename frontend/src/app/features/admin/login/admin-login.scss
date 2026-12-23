@@ -1,5 +1,10 @@
+/* Harmonized with the admin shell: site ink/blush tokens on cream. */
 .narrow { max-width: 460px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 2.4rem; box-shadow: var(--shadow); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--ink);
+  border-radius: var(--radius); padding: 2.4rem; box-shadow: var(--shadow);
+}
+.eyebrow { color: var(--blush); }
 h1 { font-size: 2.2rem; } .muted { color: var(--muted); }
 .full { width: 100%; }
 .hint { margin-top: 1.2rem; font-size: 0.82rem; color: var(--muted); text-align: center; }

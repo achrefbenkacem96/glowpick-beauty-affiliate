@@ -5,12 +5,13 @@ import { Router, RouterLink } from '@angular/router';
 import { Category, ProductPayload } from '../../../core/models/product.model';
 import { CategoryService } from '../../../core/services/category.service';
 import { ProductService } from '../../../core/services/product.service';
+import { AdminShell } from '../admin-shell/admin-shell';
 
 const URL_PATTERN = /^https?:\/\/.+/i;
 
 @Component({
   selector: 'app-admin-product-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AdminShell],
   templateUrl: './admin-product-form.html',
   styleUrl: './admin-product-form.scss',
 })
@@ -107,7 +108,7 @@ export class AdminProductForm implements OnInit {
       : this.productsApi.create(payload);
 
     request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: () => void this.router.navigateByUrl('/admin'),
+      next: () => void this.router.navigateByUrl('/admin/products'),
       error: () => {
         this.saving.set(false);
         this.error.set('Save failed. Check the backend is running, you are logged in, and the slug is unique.');

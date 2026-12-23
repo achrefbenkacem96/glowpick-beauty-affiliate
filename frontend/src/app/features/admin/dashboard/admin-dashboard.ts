@@ -1,35 +1,42 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { categoryName, Product } from '../../../core/models/product.model';
-import { AuthService } from '../../../core/services/auth.service';
+import { isDemoAffiliateUrl } from '../../../core/services/affiliate-link.service';
 import { ProductService } from '../../../core/services/product.service';
+import { AdminShell } from '../admin-shell/admin-shell';
 
+/** /admin = dashboard overview, /admin/products = full product list (route data). */
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink, CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe, AdminShell],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.scss',
 })
 export class AdminDashboard implements OnInit {
+  readonly view = input<'dashboard' | 'products'>('products');
+
   private readonly productsApi = inject(ProductService);
-  private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly products = signal<Product[]>([]);
   protected readonly loading = signal(true);
   protected readonly message = signal('');
   protected readonly error = signal('');
-  protected readonly user = this.auth.user;
   protected readonly categoryName = categoryName;
 
   protected readonly stats = computed(() => ({
     total: this.products().length,
     featured: this.products().filter((p) => p.featured).length,
-    active: this.products().filter((p) => p.isActive).length,
+    live: this.products().filter((p) => p.isActive).length,
+    deals: this.products().filter((p) => p.compareAtPrice && p.compareAtPrice > p.price).length,
+    demoLinks: this.products().filter((p) => isDemoAffiliateUrl(p.affiliateUrl)).length,
   }));
+
+  protected readonly visibleProducts = computed(() =>
+    this.view() === 'dashboard' ? this.products().slice(0, 5) : this.products(),
+  );
 
   ngOnInit(): void { this.load(); }
 
@@ -43,11 +50,6 @@ export class AdminDashboard implements OnInit {
       },
       error: () => this.error.set('Delete failed. Is the backend running and are you still logged in?'),
     });
-  }
-
-  protected logout(): void {
-    this.auth.logout();
-    void this.router.navigateByUrl('/admin/login');
   }
 
   private load(): void {

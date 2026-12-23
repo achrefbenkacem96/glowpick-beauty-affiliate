@@ -1,0 +1,4 @@
+@use '../admin-shared';
+
+.view { color: var(--muted); font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  &:hover { color: var(--blush-dark); text-decoration: underline; } }

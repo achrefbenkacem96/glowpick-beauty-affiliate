@@ -4,10 +4,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { BlogPost } from '../../../core/models/blog-post.model';
 import { BlogService } from '../../../core/services/blog.service';
+import { AdminShell } from '../admin-shell/admin-shell';
 
 @Component({
   selector: 'app-admin-post-list',
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, AdminShell],
   templateUrl: './admin-post-list.html',
   styleUrl: './admin-post-list.scss',
 })

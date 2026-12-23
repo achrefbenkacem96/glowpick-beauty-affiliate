@@ -1,0 +1,25 @@
+<section class="admin-wrap">
+  <div class="container">
+    <div class="admin-grid">
+      <aside class="sidebar">
+        <p class="side-eyebrow">Admin</p>
+        <nav aria-label="Admin">
+          <a routerLink="/admin" [class.active]="active() === 'dashboard'">Dashboard</a>
+          <a routerLink="/admin/products" [class.active]="active() === 'products'">Products</a>
+          <a routerLink="/admin/posts" [class.active]="active() === 'posts'">Blog posts</a>
+          <a routerLink="/admin/categories" [class.active]="active() === 'categories'">Categories</a>
+          <a routerLink="/admin/affiliate-links" [class.active]="active() === 'affiliate'">Affiliate links</a>
+          <a routerLink="/admin/deals" [class.active]="active() === 'deals'">Deals</a>
+        </nav>
+        <div class="side-foot">
+          @if (user()) { <p class="side-user">{{ user()!.name }}<small>{{ user()!.email }}</small></p> }
+          <a routerLink="/">View site ↗</a>
+          <button type="button" (click)="logout()">Log out</button>
+        </div>
+      </aside>
+      <div class="admin-main">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+</section>

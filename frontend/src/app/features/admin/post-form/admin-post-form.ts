@@ -6,10 +6,11 @@ import { BlogPostPayload } from '../../../core/models/blog-post.model';
 import { Product } from '../../../core/models/product.model';
 import { BlogService } from '../../../core/services/blog.service';
 import { ProductService } from '../../../core/services/product.service';
+import { AdminShell } from '../admin-shell/admin-shell';
 
 @Component({
   selector: 'app-admin-post-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AdminShell],
   templateUrl: './admin-post-form.html',
   styleUrl: './admin-post-form.scss',
 })
