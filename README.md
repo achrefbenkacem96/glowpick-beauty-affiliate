@@ -1,5 +1,7 @@
 # GlowPick — Beauty Affiliate Marketing Website
 
+**Live demo:** https://glowpick-beauty-affiliate.vercel.app
+
 A complete beauty affiliate website built with **Angular (frontend)**, **Node.js / Express (REST API)** and **MongoDB**.
 Visitors browse editor-tested beauty products and buy through affiliate links; an admin manages products, categories and affiliate links from a protected panel.
 
