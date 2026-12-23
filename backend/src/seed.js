@@ -32,8 +32,7 @@ const PRODUCTS = [
   { name: 'Shea Body Butter — Vanilla Amber', brand: 'Sahara Silk', category: 'body-bath', price: 21, rating: 4.7, reviewCount: 289, featured: false, affiliateNetwork: 'ShareASale', tags: ['body-butter', 'shea'], imageUrl: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=900&auto=format&fit=crop', shortDescription: 'Whipped shea that melts in and keeps skin soft for 48 hours.', description: '70% shea butter whipped with sweet almond oil. The vanilla-amber scent is warm but never overpowering — perfect after an evening shower.' },
 ];
 
-async function seed() {
-  await connectDB();
+export async function seedDatabase() {
 
   const adminEmail = (process.env.ADMIN_EMAIL || 'admin@glowpick.example').toLowerCase();
   const existingAdmin = await User.findOne({ email: adminEmail });
@@ -94,12 +93,36 @@ async function seed() {
   }
   console.log(`Blog articles ready: ${ARTICLES.length}`);
 
-  await mongoose.disconnect();
   console.log('Seed complete.');
 }
 
-seed().catch(async (err) => {
-  console.error('Seed failed:', err.message);
-  await mongoose.disconnect().catch(() => {});
-  process.exit(1);
-});
+let ensurePromise = null;
+
+/** Auto-seed demo data + admin the first time an empty database is hit (serverless deploys). */
+export function ensureSeeded() {
+  if (!ensurePromise) {
+    ensurePromise = (async () => {
+      const count = await Category.countDocuments();
+      if (count === 0) {
+        console.log('Empty database detected — seeding demo data…');
+        await seedDatabase();
+      }
+    })().catch((err) => {
+      ensurePromise = null;
+      throw err;
+    });
+  }
+  return ensurePromise;
+}
+
+const isCli = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+if (isCli) {
+  connectDB()
+    .then(() => seedDatabase())
+    .then(async () => { await mongoose.disconnect(); })
+    .catch(async (err) => {
+      console.error('Seed failed:', err.message);
+      await mongoose.disconnect().catch(() => {});
+      process.exit(1);
+    });
+}

@@ -1,0 +1,27 @@
+{
+  "name": "glowpick-beauty-affiliate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GlowPick beauty affiliate website \u2014 Angular frontend + Node.js/Express API + MongoDB (Vercel serverless)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend start",
+    "seed": "npm --prefix backend run seed"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "morgan": "^1.10.1"
+  }
+}
